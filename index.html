@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="portfolioApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manjunatha Portfolio</title>
+    <link rel="shortcut icon" href="PFP-modified.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="port.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+    <script src="port.js"></script>
+</head>
+<body ng-controller="PortfolioCtrl">
+   
+
+    <!-- Navigation -->
+    <!-- Only showing the changed parts -->
+<nav id="navb" ng-class="{'dark-mode': darkMode}">
+  <div class="nav-container">
+      <button id="menu-button" aria-label="Menu">
+          <div class="hamburger" ng-class="{'active': menuOpen}" ng-click="toggleMenu()">
+              <span></span>
+              <span></span>
+              <span></span>
+          </div>
+      </button>
+      
+      <!-- Theme Toggle moved inside nav -->
+      <div class="theme-toggle">
+          <input type="radio" id="toggle-on" name="theme" ng-checked="!darkMode" ng-click="setLightMode()">
+          <label for="toggle-on" title="Light Mode">☀️</label>
+          <input type="radio" id="toggle-off" name="theme" ng-checked="darkMode" ng-click="setDarkMode()">
+          <label for="toggle-off" title="Dark Mode">🌙</label>
+      </div>
+      
+      <ul ng-class="{'active': menuOpen}">
+          <li><a ng-click="showSection('home'); menuOpen = false">HOME</a></li>
+          <li><a ng-click="showSection('about'); menuOpen = false">ABOUT</a></li>
+          <li><a ng-click="showSection('projects'); menuOpen = false">PROJECTS</a></li>
+          <li><a ng-click="showSection('contact'); menuOpen = false">CONTACT</a></li>
+      </ul>
+  </div>
+</nav>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section" ng-show="currentSection === 'home'" ng-class="{'dark-mode': darkMode}">
+            <div class="home-content">
+                <div class="home-text animate__animated animate__fadeInLeft">
+                    <h2>Hi there! I'm <mark>Manjunatha A</mark></h2>
+                    <p class="typing-text">I am a Computer Science graduate from NIE Institute of Technology. I have always been interested in programming, Learning new stuff in web development, Mobile applications, Designing and much more....</p>
+                    <div class="social-links">
+                        <a href="https://github.com/Manjunatha2003" target="_blank"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/manjunatha-a-89a6372a3/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" ng-click="showSection('contact')"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+                <div class="home-image animate__animated animate__fadeInRight">
+                    <div class="image-container">
+                        <img src="manju.jpg" alt="Mohammed Faizan" class="profile-image">
+                        <div class="image-border"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="scroll-down" ng-click="showSection('about')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section" ng-show="currentSection === 'about'" ng-class="{'dark-mode': darkMode}">
+            <div class="section-title">
+                <div>RESUME</div>
+                <p>ABOUT</p>
+            </div>
+            <div class="about-content">
+                <div class="personal-info animate__animated animate__fadeInUp">
+                    <h4>Personal Info</h4>
+                    <div><strong>Name: </strong>Manjunatha A</div>
+                    <div><strong>Phone: </strong> +91 9353916897</div>
+                    <div><strong>Qualification: </strong>B.E (Computer Science)</div>
+                    <div><strong>Age: </strong> 22</div>
+                    <div><strong>Languages: </strong> English,Kannada</div>
+                    <div><strong>Nationality: </strong>Indian</div>
+                </div>
+                <div class="stats-box animate__animated animate__fadeInUp">
+                    <div class="stat-item">
+                        <div class="stat-number" count-up end-val="6" duration="2">7</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" count-up end-val="3" duration="2">2</div>
+                        <div class="stat-label">Internships</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Certifications</div>
+                    </div>
+                    <div class="stat-item">
+                        <a href="https://drive.google.com/file/d/13ORHwmOm9_8WQnb9yQfbQaZaef8XVnB5/view?usp=sharing" download class="download-btn">
+                            <i class="fas fa-download"></i> Download CV
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section" ng-show="currentSection === 'projects'" ng-class="{'dark-mode': darkMode}">
+            <div class="section-title">
+                <div>MY WORK</div>
+                <p>PROJECTS</p>
+            </div>
+            <div class="projects-container">
+                <div class="project-slider">
+                    <button class="arrow-btn prev" ng-click="prevProject()" ng-disabled="currentProjectIndex === 0">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="project-cards">
+                        <div class="project-card" ng-repeat="project in projects" 
+                             ng-class="{'active': $index === currentProjectIndex, 'left': $index < currentProjectIndex, 'right': $index > currentProjectIndex}">
+                            <div class="card-front">
+                                <i class="fas fa-code"></i>
+                                <h3>{{project.title}}</h3>
+                            </div>
+                            <div class="card-back">
+                                <p>{{project.description}}</p>
+                                <a ng-href="{{project.link}}" target="_blank" class="project-link">View Project</a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <button class="arrow-btn next" ng-click="nextProject()" ng-disabled="currentProjectIndex === projects.length - 1">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section" ng-show="currentSection === 'contact'" ng-class="{'dark-mode': darkMode}">
+            <div class="section-title">
+                <div>GET IN TOUCH</div>
+                <p>CONTACT</p>
+            </div>
+            <div class="contact-content">
+                <form id="contact-form" ng-submit="sendEmail()" class="animate__animated animate__fadeInLeft">
+                    <div class="form-group">
+                        <input type="text" name="name" placeholder="Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" name="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea name="message" placeholder="Message" required></textarea>
+                    </div>
+                    <button type="submit" ng-disabled="sending">
+                        <span ng-if="!sending">Send</span>
+                        <span ng-if="sending"><i class="fas fa-spinner fa-spin"></i> Sending...</span>
+                    </button>
+                    <div class="form-message" ng-class="{'success': messageSent, 'error': messageError}" ng-if="messageSent || messageError">
+                        {{messageText}}
+                    </div>
+                </form>
+                <div class="contact-info animate__animated animate__fadeInRight">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h4>Address</h4>
+                        <p>#14 Hosakadajatti Nanjangud,Mysore</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-envelope"></i>
+                        <h4>Email</h4>
+                        <p>manjunatha.4252@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-globe"></i>
+                        <h4>Online</h4>
+                        <div class="social-links">
+                            <a href="https://github.com/Manjunatha2003" target="_blank"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://www.linkedin.com/in/manjunatha-a-89a6372a3/" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer ng-class="{'dark-mode': darkMode}">
+        <p>&copy; 2025 Manjunatha A. All rights reserved.</p>
+        <div class="footer-links">
+            <a ng-click="showSection('home')">Home</a>
+            <a ng-click="showSection('about')">About</a>
+            <a ng-click="showSection('projects')">Projects</a>
+            <a ng-click="showSection('contact')">Contact</a>
+        </div>
+    </footer>
+</body>
+</html>
